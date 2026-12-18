@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070812">
+  <title>视界之外 · Event Horizon</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="solar.js"></script>
+  <script defer src="gestures.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <canvas id="space" aria-label="可旋转和缩放的三维星云。方向键旋转，加减键缩放，空格发出引力波。" tabindex="0"></canvas>
+  <canvas id="solar" aria-hidden="true" hidden></canvas>
+  <header class="topbar">
+    <div class="identity"><span class="orbit-mark" aria-hidden="true"></span><span>EVENT<span class="muted"> / </span>HORIZON</span></div>
+    <button id="camera" class="utility" type="button" aria-pressed="false">开启手势</button>
+    <button id="fullscreen" class="utility" type="button" aria-label="进入全屏" title="全屏 (F)">
+      <span class="fullscreen-mark" aria-hidden="true"></span><span id="fullscreen-label">全屏</span>
+    </button>
+  </header>
+
+  <aside id="preview" hidden>
+    <video muted playsinline></video>
+    <div id="gesture-status" role="status"></div>
+    <small>移手旋转 · 张掌切换 · 捏合引力波</small>
+  </aside>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span class="live-dot"></span><span id="scene-name">引力视界</span></p>
+      <h1 id="title">视界之外</h1>
+      <p id="description">灼热星尘不断坠入黑暗，<br>在边缘划出一道发亮的轨道。</p>
+      <button id="pulse" class="pulse" type="button"><span aria-hidden="true">✦</span> 释放引力波 <kbd>SPACE</kbd></button>
+    </section>
+    <p id="error" class="error" role="alert" hidden>无法启动 WebGL 2。请在支持硬件加速的浏览器中重新打开。</p>
+    <div class="view-label" aria-hidden="true"><span></span><b id="mode-en">ACCRETION</b></div>
+
+    <section class="console" aria-label="场景控制">
+      <div class="modes" role="group" aria-label="粒子形态">
+        <button type="button" data-mode="0" aria-pressed="true"><span aria-hidden="true">◉</span> 视界</button>
+        <button type="button" data-mode="1" aria-pressed="false"><span aria-hidden="true">✦</span> 银河系</button>
+        <button type="button" data-mode="2" aria-pressed="false"><span aria-hidden="true">◇</span> 极光</button>
+        <button type="button" data-mode="3" aria-pressed="false"><span aria-hidden="true">☀</span> 太阳系</button>
+      </div>
+      <div class="energy"><label for="energy">亮度</label><input id="energy" type="range" min="30" max="160" value="100"><output for="energy" id="energy-value">100%</output></div>
+      <div class="actions">
+        <button id="pause" type="button" aria-label="暂停动画" title="暂停动画 (P)" aria-pressed="false"><span id="pause-icon" aria-hidden="true">Ⅱ</span></button>
+        <button id="reset" type="button" aria-label="重置视角" title="重置视角 (R)">↺</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>拖动旋转 <i></i> 滚动或双指缩放 <i></i> 点击释放引力波</span><span class="key-hint">1–4 切换形态 <i></i> P 暂停</span></footer>
+</body>
+</html>
