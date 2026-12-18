@@ -1,0 +1,64 @@
+* {box-sizing:border-box}
+body {margin:0;overflow:hidden;background:#08131d;color:#fff8e9;font:15px "STKaiti","KaiTi",serif;user-select:none}
+#places, #places img, canvas, body::after {position:fixed;inset:0;width:100%;height:100%}
+#places img {object-fit:cover;opacity:0;transition:opacity .7s}
+#places .active {opacity:1}
+canvas {touch-action:none;cursor:crosshair}
+body::after {content:"";pointer-events:none;background:linear-gradient(#02081091,transparent 24%,transparent 62%,#01060be8),radial-gradient(ellipse,transparent 45%,#01060b66);z-index:1}
+header,footer,#tip {position:fixed;z-index:2;pointer-events:none}
+header,footer {left:4%;right:4%;display:flex;justify-content:space-between}
+header {top:4%}
+.logo {position:relative;text-align:center;text-shadow:0 3px 10px #000}
+h1 {font:normal clamp(58px,6vw,92px)/1 "STXingkai","KaiTi",serif;margin:0;transform:skew(-9deg) rotate(-6deg)}
+.logo span {position:absolute;right:-19px;top:8px;background:#a83a2c;border:1px solid #e58863;border-radius:3px;padding:3px;font-size:12px;line-height:1}
+.logo small {display:block;letter-spacing:.44em;font:11px Georgia;letter-spacing:.42em;margin-top:8px}
+nav,section,label {display:flex;align-items:center;gap:14px}
+nav {align-self:flex-start}
+button,input {font:inherit;color:inherit;pointer-events:auto;cursor:pointer}
+button {background:none;border:none;display:grid;place-items:center;padding:0;text-shadow:0 2px 6px black}
+svg {width:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button,.location button {width:40px;height:40px;border:1px solid #fff6;border-radius:50%;background:#03101b63;backdrop-filter:blur(8px)}
+nav button:hover,.location button:hover {background:#ffffff35}
+.on,[aria-pressed=true] .off {display:none}
+[aria-pressed=true] .on {display:block}
+footer {bottom:5%;align-items:center}
+.location {text-align:center}
+.location button {font:26px/1 Georgia;width:32px;height:32px;padding-bottom:4px}
+.location small {color:#d6c6ad;font-size:12px;letter-spacing:4px}
+strong {display:block;margin-top:6px;letter-spacing:3px;font-size:20px;font-weight:400}
+.skills {position:absolute;left:50%;transform:translateX(-50%);gap:clamp(10px,2vw,32px)}
+.skills button {gap:19px;letter-spacing:3px;font-size:17px;width:66px;transition:.22s}
+.skills i {width:48px;height:48px;display:grid;place-items:center;border:1px solid #fce8cb85;transform:rotate(45deg);background:#03111dbd;transition:.22s}
+.skills svg {transform:rotate(-45deg);width:30px;color:var(--c)}
+.skills button:hover,.skills [aria-pressed=true] {color:var(--c);transform:translateY(-5px)}
+.skills [aria-pressed=true] i {border-color:var(--c);outline:1px solid var(--c);outline-offset:4px;box-shadow:0 0 25px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 26px color-mix(in srgb,var(--c) 45%,transparent)}
+label {letter-spacing:3px;font-size:17px}
+input {accent-color:#f4d6a3;width:clamp(85px,10vw,160px);height:4px}
+#tip {left:50%;bottom:calc(5% + 132px);transform:translateX(-50%);white-space:nowrap;letter-spacing:4px;text-shadow:0 1px 6px #000,0 1px 10px #000;transition:opacity .5s}
+#tip::before,#tip::after {content:"";display:inline-block;width:42px;height:1px;background:linear-gradient(90deg,transparent,#fff9);vertical-align:middle;margin:0 13px}
+#tip::after {transform:rotate(180deg)}
+.quiet footer,.quiet .logo,.quiet nav button:not(#hide),.quiet #tip {display:none}
+.quiet #hide {opacity:.25}
+.quiet #hide:hover {opacity:1}
+@media(max-width:860px){
+ footer {bottom:4%;height:145px;align-items:flex-end}
+ .skills {top:0}
+ .skills i {width:40px;height:40px}
+ .skills button {font-size:15px;width:57px}
+ .skills svg {width:25px}
+ .location,label,nav {gap:8px}
+ strong,label {font-size:15px}
+ .location small {display:none}
+ strong {margin:0;letter-spacing:1px}
+ label {height:32px}
+ #tip {bottom:calc(4% + 180px);font-size:13px;letter-spacing:2px}
+ nav button {width:34px;height:34px}
+ h1 {font-size:45px}
+ .logo small {font-size:8px}
+}
+@media(max-height:500px){
+ footer {bottom:3%;height:75px}
+ .skills {transform:translateX(-50%) scale(.78);top:0}
+ #tip {bottom:105px}
+ h1 {font-size:42px}
+}

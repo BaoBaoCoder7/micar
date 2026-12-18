@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>斩雨 · RAINBLADE</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="rain.js"></script>
+</head>
+<body>
+<div id="places" aria-hidden="true">
+  <img src="street.png" class="active" alt="">
+  <img src="peak.png" alt="">
+  <img src="bamboo.png" alt="">
+</div>
+<canvas aria-label="点击或划动挥刀，空格键向中央挥刀"></canvas>
+<header>
+  <div class="logo"><h1>斩雨</h1><span>刀<br>意</span><small>RAINBLADE</small></div>
+  <nav>
+    <button id="sound" aria-label="关闭声音" title="配乐、雨声与刀鸣 (M)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+    <button id="full" aria-label="全屏" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    <button id="hide" aria-label="隐藏界面" title="切换界面 (H)"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="on" d="M3 3l18 18"/></svg></button>
+  </nav>
+</header>
+<div id="tip">点击或划动屏幕挥刀</div>
+<footer>
+  <section class="location" aria-label="切换场景">
+    <button id="prev" aria-label="上一场景" title="上一场景 (←)">‹</button>
+    <div><small>场 景</small><strong aria-live="polite">灯影长街</strong></div>
+    <button id="next" aria-label="下一场景" title="下一场景 (→)">›</button>
+  </section>
+  <section class="skills" aria-label="选择刀法">
+    <button title="火焰 · 蒸发雨滴 (1)" aria-pressed="true" style="--c:#ffa365"><i><svg viewBox="0 0 32 32"><path d="M16 29C2 27 4 16 10 10c-1 5 2 6 2 6s7-7 3-14c9 6 8 13 8 13l3-4c4 10 1 16-10 18Z"/><path d="M16 29c-7-3 0-8 1-12 0 0 8 8-1 12Z"/></svg></i>焰斩</button>
+    <button title="雷电 · 连锁导电 (2)" aria-pressed="false" style="--c:#c2acff"><i><svg viewBox="0 0 32 32"><path d="M21 2 5 19h10l-4 11 16-18H17Z"/></svg></i>雷切</button>
+    <button title="飓风 · 吹散雨幕 (3)" aria-pressed="false" style="--c:#7df4cd"><i><svg viewBox="0 0 32 32"><path d="M3 12h14a5 5 0 1 0-5-5M5 17h20a4 4 0 1 0-4-4M9 22h9a4 4 0 1 1-4 4"/></svg></i>风卷</button>
+    <button title="寒冰 · 冻结碎裂 (4)" aria-pressed="false" style="--c:#89dbff"><i><svg viewBox="0 0 32 32"><path d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4M12 27l4-4 4 4M5 14l5-1-1-6M23 25l-1-6 5-1M5 18l5 1-1 6M23 7l-1 6 5 1"/></svg></i>霜凝</button>
+  </section>
+  <label>雨势 <input type="range" min="1" max="100" value="62" aria-label="雨势"></label>
+</footer>
+</body>
+</html>
